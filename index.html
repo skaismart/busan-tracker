@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17233a">
+  <title>釜山・慶州 4 天 3 夜家庭行程</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <aside class="side">
+      <button class="brand" data-view="overview" aria-label="回到總覽">
+        <span class="brand-mark">B</span>
+        <span><b>釜山 2027</b><small>FAMILY TRIP</small></span>
+      </button>
+      <nav class="nav" aria-label="主要功能">
+        <button class="nav-item active" data-view="overview"><span>⌂</span>行程總覽</button>
+        <button class="nav-item" data-view="itinerary"><span>▦</span>每日行程</button>
+        <button class="nav-item" data-view="expenses"><span>₩</span>花費記帳</button>
+        <button class="nav-item" data-view="packing"><span>✓</span>行李清單</button>
+        <button class="nav-item" data-view="stay"><span>⌑</span>住宿與交通</button>
+      </nav>
+      <div class="side-foot">
+        <span id="sideSync" class="sync-pill">同步中</span>
+        <button id="shareBtn" class="share-btn">分享網址</button>
+      </div>
+    </aside>
+
+    <section class="content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">BUSAN · GYEONGJU · 2027</p>
+          <h1 id="tripTitle">釜山冬季家庭旅行</h1>
+        </div>
+        <div class="top-actions">
+          <button id="weatherBtn" class="icon-btn" title="更新天氣">☁</button>
+          <button id="refreshBtn" class="icon-btn" title="同步共享行程">↻</button>
+          <button id="settingsBtn" class="settings-btn">同步設定</button>
+        </div>
+      </header>
+
+      <div id="view-overview" class="view active">
+        <section class="hero">
+          <div class="hero-copy">
+            <p>2027 / 01 / 14 — 17</p>
+            <h2>釜山．慶州冬日之旅</h2>
+            <div class="hero-meta">
+              <span>4 人同行</span>
+              <span>西面・慶州・海雲台</span>
+              <span>住宿 3 晚</span>
+            </div>
+          </div>
+          <div class="hero-map" aria-label="釜山地圖">
+            <div class="map-ring"><span>釜山</span></div>
+            <div class="map-dot"></div>
+          </div>
+        </section>
+
+        <section class="quick-grid">
+          <article class="stat-card accent">
+            <p>全部總花費</p>
+            <strong id="totalExpense">NT$ 0</strong>
+            <small id="expenseCount">0 筆支出</small>
+          </article>
+          <article class="stat-card">
+            <p>行程天數</p>
+            <strong>4</strong>
+            <small>1/14 — 1/17</small>
+          </article>
+          <article class="stat-card">
+            <p>行李準備</p>
+            <strong id="packingProgress">0%</strong>
+            <small id="packingCount">0 / 0 已完成</small>
+          </article>
+        </section>
+
+        <div class="overview-grid">
+          <section class="panel next-panel">
+            <div class="panel-head">
+              <div><p>UPCOMING</p><h3>出發準備與行程</h3></div>
+              <button class="text-btn" data-view="itinerary">查看全部</button>
+            </div>
+            <div id="upcomingList" class="upcoming-list"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div><p>STAY</p><h3>住宿資訊</h3></div>
+            </div>
+            <div class="stay-card">
+              <span class="stay-label">飯店</span>
+              <h4>SOTA SUITE 釜山西面店</h4>
+              <p>SOTA SUITE Busan</p>
+              <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=SOTA+SUITE+Busan+Seomyeon">在 Google 地圖查看</a>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div id="view-itinerary" class="view">
+        <section class="panel">
+          <div class="panel-head">
+            <div><p>DAILY PLAN</p><h3>每日行程</h3></div>
+            <button id="addItemBtn" class="primary-btn">＋ 新增行程</button>
+          </div>
+          <div id="dayTabs" class="day-tabs"></div>
+          <div id="timeline" class="timeline"></div>
+        </section>
+      </div>
+
+      <div id="view-expenses" class="view">
+        <section class="panel">
+          <div class="panel-head">
+            <div><p>SHARED LEDGER</p><h3>花費記帳</h3></div>
+            <button id="addExpenseBtn" class="primary-btn">＋ 記一筆</button>
+          </div>
+          <div class="ledger-summary">
+            <div><span>共用支出</span><strong id="sharedExpense">NT$ 0</strong></div>
+            <div><span>Gemma</span><strong id="gemmaExpense">NT$ 0</strong></div>
+            <div><span>Joy</span><strong id="joyExpense">NT$ 0</strong></div>
+            <div><span>匯率</span><strong id="rateDisplay">1 KRW = 0.0235 TWD</strong></div>
+          </div>
+          <div id="expenseList" class="expense-list"></div>
+        </section>
+      </div>
+
+      <div id="view-packing" class="view">
+        <section class="panel">
+          <div class="panel-head">
+            <div><p>PACKING</p><h3>行李清單</h3></div>
+            <button id="addPackingBtn" class="primary-btn">＋ 新增物品</button>
+          </div>
+          <div class="progress"><span id="packingBar"></span></div>
+          <div id="packingList" class="packing-list"></div>
+        </section>
+      </div>
+
+      <div id="view-stay" class="view">
+        <section class="two-column">
+          <article class="panel">
+            <div class="panel-head"><div><p>STAY</p><h3>住宿資訊</h3></div></div>
+            <div class="detail-card">
+              <h4>SOTA SUITE 釜山西面店</h4>
+              <dl>
+                <div><dt>入住</dt><dd>2027/1/13</dd></div>
+                <div><dt>退房</dt><dd>2027/1/17</dd></div>
+                <div><dt>地區</dt><dd>釜山西面</dd></div>
+              </dl>
+              <a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=SOTA+SUITE+Busan+Seomyeon">開啟地圖</a>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel-head"><div><p>TRANSIT</p><h3>交通與天氣</h3></div></div>
+            <div class="detail-card">
+              <h4>常用交通</h4>
+              <p>T-money、WOWPASS、地鐵、釜山高速巴士、計程車。</p>
+              <div id="weatherCard" class="weather-card">選擇「更新天氣」載入釜山未來天氣</div>
+            </div>
+          </article>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="settingsDialog">
+    <form method="dialog" class="dialog-card">
+      <button class="dialog-close" value="cancel">×</button>
+      <p class="eyebrow">SHARED SYNC</p>
+      <h3>同步設定</h3>
+      <label>共享行程 API 網址
+        <input id="apiUrl" value="https://script.google.com/macros/s/AKfycbyfg3CsPSnOmUMjO9KFJDXRsuwRZdQJ_xDNNeauqQMQbW1_McmoZ4R6ACJCNxvSe_lGNw/exec">
+      </label>
+      <label>行程代碼
+        <input id="tripCode" value="BUSAN2027">
+      </label>
+      <p class="dialog-note">分享網址只會分享本頁，行程資料會由共享 API 每 30 秒更新。</p>
+      <menu>
+        <button value="cancel">取消</button>
+        <button id="saveSettings" value="ok">儲存並同步</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast"></div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
